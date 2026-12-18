@@ -18,13 +18,6 @@ SuruVault is a responsive personal finance dashboard that helps users track thei
 - CSS3
 - JavaScript
 
-## 🚀 How to Run
-1. Clone the repository.
-2. Open the project folder in VS Code.
-3. Open `index.html` in your browser.
-4. Start adding income and expense transactions.
 
-## 👩‍💻 Developer
-**Suruthi Nagarajan**
 
 
