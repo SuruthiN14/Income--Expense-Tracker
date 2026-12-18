@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SuruVault is a personal finance dashboard to track income, expenses, savings and transactions.">
+  <title>SuruVault — Personal Finance Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="SuruVault home">
+        <span class="brand-mark">S.</span>
+        <span>SuruVault</span>
+      </a>
+
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+      <a class="nav-link" href="#transactions"><span>↕</span> Transactions</a>
+      <a class="nav-link" href="#insights"><span>◷</span> Spending insights</a>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-star">✦</span>
+          <strong>Small steps add up.</strong>
+          <p>Track every little expense. Your future self will thank you.</p>
+        </div>
+        <p class="sidebar-foot">PERSONAL FINANCE · 2026</p>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <span class="brand-mark">S.</span> SuruVault
+        </div>
+
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+
+        <div class="top-actions">
+          <span class="secure-label"><span class="secure-dot"></span> Your data stays on this device</span>
+          <button id="themeToggle" class="theme-button" type="button"
+            aria-label="Switch colour theme" title="Switch theme">☾</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="welcome-row" id="overview">
+          <div>
+            <p class="eyebrow">YOUR MONEY, MADE CLEAR</p>
+            <h1>Good things start with <span>good habits.</span></h1>
+            <p class="welcome-copy">A little overview of your money. Add your transactions and stay in control.</p>
+          </div>
+
+          <div class="today-card">
+            <span class="today-icon">◷</span>
+            <div>
+              <small>TODAY</small>
+              <strong id="todayLabel"></strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="summary-grid" aria-label="Financial summary">
+          <article class="metric-card income-metric">
+            <div class="metric-heading"><span>Total income</span><span class="metric-icon">↗</span></div>
+            <p class="metric-value" id="totalIncome">₹0.00</p>
+            <p class="metric-foot"><span class="tiny-dot green"></span> Money received</p>
+          </article>
+
+          <article class="metric-card expense-metric">
+            <div class="metric-heading"><span>Total expenses</span><span class="metric-icon">↘</span></div>
+            <p class="metric-value" id="totalExpenses">₹0.00</p>
+            <p class="metric-foot"><span class="tiny-dot red"></span> Money spent</p>
+          </article>
+
+          <article class="metric-card balance-metric">
+            <div class="metric-heading"><span>Available balance</span><span class="metric-icon">₹</span></div>
+            <p class="metric-value" id="balance">₹0.00</p>
+            <p class="metric-foot"><span class="tiny-dot purple"></span> Income minus expenses</p>
+          </article>
+        </section>
+
+        <section class="insight-strip" aria-label="Quick financial insight">
+          <div class="insight-symbol">✧</div>
+          <div class="insight-text">
+            <strong id="insightTitle">Your money snapshot</strong>
+            <p id="insightText">Your financial summary will appear here when you add transactions.</p>
+          </div>
+          <div class="insight-stat">
+            <small>SAVINGS RATE</small>
+            <strong id="savingsRate">—</strong>
+          </div>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel add-panel" aria-labelledby="formTitle">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">RECORD YOUR MONEY</p>
+                <h2 id="formTitle">Add a transaction</h2>
+              </div>
+              <span class="heading-bubble">＋</span>
+            </div>
+
+            <form id="transactionForm" novalidate>
+              <div class="field">
+                <label for="description">What was it for?</label>
+                <input id="description" name="description" type="text"
+                  maxlength="60" placeholder="e.g. Lunch with friends" required>
+              </div>
+
+              <div class="field">
+                <label for="amount">Amount <span>(INR ₹)</span></label>
+                <div class="amount-wrap">
+                  <span>₹</span>
+                  <input id="amount" name="amount" type="number"
+                    min="0.01" step="0.01" placeholder="0.00" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Transaction type</label>
+                <div class="type-switch">
+                  <label class="type-option">
+                    <input type="radio" name="type" value="expense" checked>
+                    <span>↘ Expense</span>
+                  </label>
+                  <label class="type-option">
+                    <input type="radio" name="type" value="income">
+                    <span>↗ Income</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="two-fields">
+                <div class="field">
+                  <label for="category">Category</label>
+                  <select id="category" name="category" required>
+                    <option value="">Select one</option>
+                    <option>Food</option>
+                    <option>Travel</option>
+                    <option>Education</option>
+                    <option>Shopping</option>
+                    <option>Bills</option>
+                    <option>Allowance</option>
+                    <option>Salary</option>
+                    <option>Scholarship</option>
+                    <option>Health</option>
+                    <option>Entertainment</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="date">Date</label>
+                  <input id="date" name="date" type="date" required>
+                </div>
+              </div>
+
+              <p id="formMessage" class="form-message" role="alert" aria-live="polite"></p>
+              <button class="primary-button" type="submit">
+                Add to my tracker <span>→</span>
+              </button>
+            </form>
+
+            <p class="privacy-note">♧ Saved in your browser using local storage.</p>
+          </section>
+
+          <div class="right-column">
+            <section class="panel category-panel" id="insights" aria-labelledby="categoryTitle">
+              <div class="section-heading compact-heading">
+                <div>
+                  <p class="eyebrow">WHERE IT GOES</p>
+                  <h2 id="categoryTitle">Spending by category</h2>
+                </div>
+                <span class="mini-label">EXPENSES</span>
+              </div>
+
+              <div id="categoryBreakdown" class="category-breakdown">
+                <div class="chart-empty">Your category breakdown will appear here after you add expenses.</div>
+              </div>
+            </section>
+
+            <section class="panel transactions-panel" id="transactions" aria-labelledby="transactionsTitle">
+              <div class="section-heading compact-heading">
+                <div>
+                  <p class="eyebrow">THE LATEST</p>
+                  <h2 id="transactionsTitle">Recent transactions</h2>
+                </div>
+                <span class="count-badge" id="transactionCount">0 entries</span>
+              </div>
+
+              <div class="toolbar">
+                <label class="sr-only" for="filterType">Filter transactions</label>
+                <select id="filterType" class="filter-select">
+                  <option value="all">All transactions</option>
+                  <option value="income">Income only</option>
+                  <option value="expense">Expenses only</option>
+                </select>
+                <button id="exportButton" class="export-button" type="button">↓ CSV</button>
+              </div>
+
+              <div id="transactionList" class="transaction-list" aria-live="polite">
+                <div class="empty-state">
+                  <span class="empty-icon">↗</span>
+                  <h3>Nothing here yet</h3>
+                  <p>Your transactions will show up here. Add your first one!</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <footer class="page-footer">
+          <span>Made for mindful money habits.</span>
+          <span>© <span id="year"></span> SuruVault · HTML, CSS & JavaScript</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
